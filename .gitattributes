@@ -1,2 +1,78 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+index.html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little World</title>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 20px; }
+        .container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        h1 { color: #ff4d4d; }
+        #counter { font-size: 1.8em; margin: 20px 0; }
+        #visit-msg { font-size: 1.2em; color: #aaa; margin-bottom: 20px; }
+        .btn { padding: 15px 30px; margin: 10px; border: none; border-radius: 25px; background: #fff; color: #000; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #ff4d4d; color: #fff; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; overflow-y: auto; }
+        .modal-content { background: #1a1a1a; padding: 30px; border-radius: 20px; max-width: 80%; line-height: 1.8; color: #fff; text-align: justify; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="title">To My Ghazal</h1>
+    <div id="visit-msg"></div>
+    <div id="counter">جاري الحساب ...</div>
+    <button class="btn" onclick="openMessage()">اضغطي هنا لتقرئي</button>
+    <button class="btn" onclick="vibratePhone()">حضن من غسان</button>
+</div>
+
+<div id="messageModal" class="modal" onclick="closeMessage()">
+    <div class="modal-content">
+        <h2>إلى غزل ... روحي وكل دنيتي</h2>
+        <p>
+            غزل... ببوبيتي ... لا لا لا، إنتِ مو بس ببوبيتي... إنت روحي وعمري وحياتي وقلبي، وكل دنيتي.<br><br>
+            يشهد ربي إني بحبك أكثر من حالي، وبخاف عليكي من أي إشي بالدنيا. وجودك بحياتي هو أجمل نعمة، وكل يوم بمر وأنا معك بحمد ربنا عليها.<br><br>
+            يا رب تضلّي دايمًا معي، وبجنبي، وبحضني، وما يفرق بينا أي ظرف ويا رب يجي اليوم اللي أتجوزك فيه بأقرب وقت، ونحقق كل الأحلام اللي رسمناها مع بعض من أربع سنين، ونعيشها سواء خطوة بخطوة.<br><br>
+            بديك تعرفي إنك مش لحالك أبدا. أنا سندك وظهرك، وحبيبك، وصاحبك، وأخوكي وكل شخص ممكن تحتاجيه بهالدنيا. كل اللي بتمناه هو أشوف ضحكتك وأشوفك مرتاحة ومبسوطة، وما يزعلك أي إشي.<br><br>
+            وعارف إن آخر يومين كانوا شوي صعبين بسبب شغلات تافهة ... بس ولا إشي بالدنيا بيغير مكانتك بقلبي ولا بيخفف ذرة من حبي إلك.<br><br>
+            هاي الهدية بسيطة جدًا، بس حبيت أعملها عشان كل مرة تفتحيها تتذكري إن في شخص قلبه معك بكل لحظة، حتى لو ما كان جنبك.<br><br>
+            أحبك اليوم... وبكرة ... وكل يوم أكثر من اللي قبله.<br>
+            <b>أحبك يا روحي</b>
+        </p>
+    </div>
+</div>
+
+<script>
+    function updateCounter() {
+        const start = new Date("2023-09-13");
+        const now = new Date();
+        const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        document.getElementById('counter').innerText = diff + ' يوم معاً';
+    }
+
+    function checkVisitCount() {
+        let count = localStorage.getItem('visitCount') || 0;
+        count = parseInt(count) + 1;
+        localStorage.setItem('visitCount', count);
+        let msg = (count == 1) ? "أهلاً بأول زيارة يا غزال" : "رجعتي... نورتي مكانك يا غزال";
+        document.getElementById('visit-msg').innerText = msg;
+    }
+
+    function openMessage() { document.getElementById('messageModal').style.display = 'flex'; }
+    function closeMessage() { document.getElementById('messageModal').style.display = 'none'; }
+
+    function vibratePhone() {
+        if (navigator.vibrate) {
+            navigator.vibrate(500);
+        }
+        alert("اعتبري هاد حضني ... وغمضي عيونك شوي");
+    }
+
+    window.onload = () => { updateCounter(); checkVisitCount(); };
+</script>
+
+</body>
+</html>
